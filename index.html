@@ -1,0 +1,444 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DoseMitra – Your Smart Medicine Companion</title><meta name="description" content="DoseMitra – Your Health. Your Schedule. Your Companion."><meta name="theme-color" content="#0B6E8C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F1F8FC;--surface:#fff;--ink:#0B2A3F;--muted:#4B6578;--line:#D3E6F3;--accent:#0B6E8C;--accent2:#0D8A82;--accent-ink:#fff;--accent-soft:#E0F2FE;--alarm:#C2410C;--alarm-soft:#FFEDE3;--ok:#15803D;--ok-soft:#DCF5E5;--warn:#A16207;--warn-soft:#FBF0CF;--font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;--scale:1;--sh:0 6px 20px rgba(3,105,161,.10)}
+*{box-sizing:border-box}html{font-size:calc(16px*var(--scale))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font-body);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--font-display);margin:0;line-height:1.15;text-wrap:balance}h2{font-size:1.35rem;font-weight:800}h3{font-size:1.05rem}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}.tnum{font-variant-numeric:tabular-nums}
+.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}.note{color:var(--muted);font-size:.9rem;margin:0}
+.bar{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#0B6E8C,#0D8A82);color:#fff;padding:10px max(14px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
+.bar h1{font-size:1.35rem;font-weight:800;flex:1}.iconbtn{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:12px;min-width:46px;min-height:46px;font-size:1.3rem;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 64px}.wrap>section{display:flex;flex-direction:column;gap:22px}
+.drawer{position:fixed;inset:0;z-index:40;display:flex}.drawer .back{position:absolute;inset:0;background:rgba(7,40,64,.5)}
+.drawer nav{position:relative;width:min(290px,84vw);background:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
+.drawer nav h2{color:var(--accent);padding:0 8px 10px}.drawer nav button{text-align:left;border:none;background:transparent;border-radius:12px;padding:14px;font-weight:700;font-size:1.05rem;min-height:52px}
+.drawer nav button[aria-current=true]{background:var(--accent-soft);color:var(--accent)}
+.btn{border:none;border-radius:12px;padding:12px 20px;font-weight:700;min-height:48px}.btn-primary{background:var(--accent);color:#fff}.btn-ghost{background:#fff;border:1.5px solid var(--line)}
+.small-btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:.88rem;min-height:40px}
+.arm,.oalert{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:16px;padding:14px 16px}.arm{background:var(--warn-soft);border:2px solid var(--warn)}.oalert{background:#fff;border:1.5px solid var(--accent2);box-shadow:var(--sh)}.arm p,.oalert p{margin:0;flex:1 1 240px}
+.hero{display:grid;grid-template-columns:1fr 1.3fr;gap:14px}@media(max-width:620px){.hero{grid-template-columns:1fr}}
+.clock{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--sh)}.clock .time{display:block;font:800 2.7rem/1 var(--font-display)}.clock .date{color:var(--muted);font-weight:700}
+.next{background:linear-gradient(135deg,#0B6E8C,#0D8A82);color:#fff;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}.next .label{color:#fff;opacity:.9}.next .name{font:800 1.6rem/1.1 var(--font-display);overflow-wrap:anywhere}
+.next .pl{display:flex;align-items:center;gap:8px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}.stat b{display:block;font:800 1.6rem/1.1 var(--font-display)}
+.grp{margin:4px 0 -8px;display:flex;justify-content:space-between;align-items:center}
+.timeline,.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dose{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.dose[data-s=due]{border-left-color:var(--alarm);background:var(--alarm-soft)}.dose[data-s=taken]{border-left-color:var(--ok)}.dose[data-s=missed],.dose[data-s=skipped]{border-left-color:var(--warn)}.dose[data-s=upcoming]{border-left-color:var(--accent2)}
+.dose .t{font:800 1.1rem var(--font-display);min-width:5em}.dose .info{min-width:0}.dose .info div{color:var(--muted);font-size:.9rem}.dose .info strong{overflow-wrap:anywhere}
+.status{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.tag{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.taken{background:var(--ok-soft);color:var(--ok)}.tag.missed,.tag.skipped{background:var(--warn-soft);color:var(--warn)}.tag.upcoming{background:var(--accent-soft);color:var(--accent)}.tag.due{background:var(--alarm);color:#fff}
+@media(max-width:560px){.dose{grid-template-columns:auto 1fr}.dose .t{grid-column:1/-1}.status{grid-column:1/-1;justify-content:flex-start}}
+.pillsvg{flex:none;display:block}.empty{color:var(--muted);background:#fff;border:1.5px dashed var(--line);border-radius:16px;padding:16px;text-align:center}
+.cabinet{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.med{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}.med .row{color:var(--muted);font-size:.9rem}.med .acts{display:flex;gap:8px;padding-top:6px}
+form{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:var(--sh)}@media(max-width:560px){form{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;border:none;margin:0;padding:0}.field.full{grid-column:1/-1}.field label,.field legend{font-weight:700;font-size:.95rem}
+input[type=text],input[type=time],input[type=date],select{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:48px;width:100%}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row2 input{width:auto;flex:1 1 9rem}
+.chip{display:flex;align-items:center;gap:4px;background:var(--accent-soft);border-radius:10px;padding:4px 4px 4px 10px;font-weight:700}.chip button{border:none;background:transparent;font-size:1.1rem;width:32px;height:32px}
+.days{display:flex;flex-wrap:wrap;gap:6px}.days label{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;font-weight:700;position:relative}.days input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.days label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}.days label:has(input:focus-visible){outline:3px solid var(--accent2)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);padding:0}.sw button[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.cp{display:flex;align-items:center;gap:6px;border:2px dashed var(--accent2);border-radius:999px;padding:0 14px 0 4px;min-height:42px;font-weight:700;font-size:.9rem;cursor:pointer}.cp input{width:34px;height:34px;padding:0;border:none;background:none;cursor:pointer}
+.err{grid-column:1/-1;color:var(--alarm);font-weight:700;margin:0}.form-acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.hist{gap:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.hist li{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}.hist li:first-child{border-top:none}
+.manual{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}.manual h3{margin:14px 0 4px;color:var(--accent)}.manual p,.manual li{margin:4px 0}
+.overlay{position:fixed;inset:0;z-index:50;background:var(--p1,#0B6E8C);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow:auto;animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{background:var(--p2,#075985)}}
+.ac{background:rgba(7,40,64,.86);border-radius:28px;padding:22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);max-width:520px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}.ring{font-size:3.4rem;animation:shake .5s infinite}@keyframes shake{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.overlay,.ring{animation:none}}
+.aname{font:800 2.4rem/1.05 var(--font-display);overflow-wrap:anywhere}.apill{background:#fff;border-radius:999px;padding:10px 18px;display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.15rem}.anote{background:rgba(255,255,255,.18);border-radius:12px;padding:10px 14px}
+.acts2{display:flex;flex-direction:column;gap:10px;width:100%}.big{border:none;border-radius:16px;min-height:68px;font-size:1.35rem;font-weight:800;width:100%}.big.taken{background:#fff;color:#075985}.big.snooze{background:rgba(255,255,255,.18);color:#fff;border:2px solid #fff}.big.skip{background:transparent;color:#fff;min-height:48px;font-size:1.05rem;text-decoration:underline}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:60;max-width:calc(100% - 32px)}
+
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.brand svg{flex:none}.brand b{font:800 1.3rem/1 var(--font-display);display:block}.brand small{font-size:.72rem;opacity:.92;display:block;line-height:1.2}
+.wrap{padding-bottom:110px!important}.toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1.5px solid var(--line);display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(11,110,140,.12)}
+.bnav button{flex:1;border:none;background:transparent;border-radius:12px;min-height:60px;font-weight:700;font-size:.82rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted)}.bnav button span{font-size:1.4rem;line-height:1}.bnav button[aria-current=true]{background:var(--accent-soft);color:var(--accent)}
+.greet{display:flex;flex-direction:column;gap:2px}.greet h2{font-size:1.6rem}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}.setrow:first-child{border-top:none}
+.sw2{border:2px solid var(--accent);background:#fff;color:var(--accent);border-radius:999px;min-width:92px;min-height:48px;font-weight:800}.sw2[aria-pressed=true]{background:var(--accent);color:#fff}
+.splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#0B6E8C,#0D8A82);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;transition:opacity .5s}.splash.off{opacity:0;pointer-events:none}.splash h1{font-size:2.4rem}
+html.hc{--bg:#fff;--ink:#000;--muted:#1a1a1a;--line:#222;--accent:#00506B;--accent-soft:#D6EEF7;--accent2:#00695F}html.hc .bar{background:#00506B}html.hc .next{background:#00506B}
+@media(prefers-reduced-motion:reduce){.splash{transition:none}}
+.bub{padding:10px 14px;border-radius:16px;max-width:88%;overflow-wrap:anywhere}.bub small{display:block;margin-top:6px;color:var(--muted)}.bub.me{background:var(--accent);color:#fff;align-self:flex-end}.bub.bot{background:var(--accent-soft)}#chatBox{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;height:42vh;overflow:auto}a.small-btn{text-decoration:none;display:inline-flex;align-items:center;color:inherit}
+.aifab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:31;border:none;border-radius:999px;min-height:56px;padding:0 18px;background:linear-gradient(120deg,#0B6E8C,#0D8A82);color:#fff;font-weight:800;font-size:1rem;box-shadow:0 6px 18px rgba(11,110,140,.4);display:flex;align-items:center;gap:8px}
+section[data-view=ai].pop{display:flex!important;position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;max-height:78vh;overflow:auto;z-index:45;background:var(--bg);border:2px solid var(--accent);border-radius:20px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+section[data-view=ai].pop #chatBox{height:28vh}.aihd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+</style></head><body>
+<header class="bar"><button class="iconbtn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button><div class="brand"><svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="DoseMitra logo"><rect width="48" height="48" rx="12" fill="#fff"/><g transform="rotate(-40 24 24)"><rect x="6" y="16" width="36" height="16" rx="8" fill="#0D8A82"/><path d="M24 16h10a8 8 0 010 16H24z" fill="#0B6E8C"/></g><circle cx="35" cy="35" r="10" fill="#fff"/><path d="M35 29v12M29 35h12" stroke="#E5484D" stroke-width="3.6" stroke-linecap="round"/></svg><div><b>DoseMitra</b><small>Your Health. Your Schedule. Your Companion.</small></div></div><button class="iconbtn" id="tVoice" aria-pressed="true" aria-label="Voice reminders">🔊</button><button class="iconbtn" id="tText" aria-pressed="false" aria-label="Large text">A+</button></header>
+<div class="drawer" id="drawer" hidden><div class="back" id="dBack"></div><nav aria-label="Main menu"><h2>Menu</h2><button data-v="home">🏠 <i data-i="home">Home</i></button><button data-v="add">💊 <i data-i="meds">Medicines</i></button><button data-v="find">📷 <i data-i="find">Scanner &amp; Finder</i></button><button data-v="inv">📦 <i data-i="inv">Inventory</i></button><button data-v="ai">🤖 <i data-i="ai">DoseMitra AI</i></button><button data-v="doc">🩺 <i data-i="doc">My Doctor</i></button><button data-v="care">🤝 <i data-i="care">Caregiver</i></button><button data-v="hist">🕘 <i data-i="hist">History</i></button><button data-v="set">⚙️ <i data-i="set">Settings</i></button><button data-v="man">📖 <i data-i="man">User manual</i></button></nav></div>
+<a href="#main" class="skip" style="position:absolute;left:-999px">Skip to content</a>
+<div class="wrap" id="main" role="main">
+<section data-view="home">
+ <div class="arm" id="armBanner"><p><strong>Tap “Turn on alarms” once</strong> to allow sound and notifications. Keep this page open so alarms can ring.</p><button class="btn btn-primary" id="armBtn">Turn on alarms</button></div>
+ <div class="oalert" id="openAlert"><p id="oaText"></p><button class="small-btn" id="oaX">Dismiss</button></div>
+ <div class="greet"><h2 id="greet"></h2><span class="note" id="greetDate"></span></div>
+ <div class="hero"><div class="clock"><span class="label">Current time</span><span class="time tnum" id="clockTime">--:--</span><span class="date" id="clockDate"></span></div><div class="next" id="nextCard" aria-live="polite"></div></div>
+ <div class="stats"><div class="stat"><span class="label" data-i="taken">Taken</span><b id="sTaken">0</b></div><div class="stat"><span class="label" data-i="pend">Pending</span><b id="sLeft">0</b></div><div class="stat"><span class="label" data-i="miss">Missed</span><b id="sMiss">0</b></div></div>
+ <div id="dashAlerts"></div>
+ <div class="grp"><h2 data-i="sched">Today's schedule</h2><button class="small-btn" id="testBtn">Test alarm in 10 s</button></div>
+ <div id="timeline" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+<section data-view="add" hidden>
+ <div><h2 id="hAdd">Add new medicine</h2></div>
+ <form id="medForm" novalidate>
+  <div class="field"><label for="fName">Medicine name</label><input type="text" id="fName" placeholder="e.g. Paracetamol" autocomplete="off"></div>
+  <div class="field"><label for="fDose">Dose</label><input type="text" id="fDose" placeholder="e.g. 1 tablet · 500 mg" autocomplete="off"></div>
+  <div class="field"><label for="fType">Type</label><select id="fType"><option value="tablet">Tablet (1 colour)</option><option value="capsule">Capsule (2 colours)</option></select></div>
+  <div class="field"><label for="fFood">Food instruction</label><select id="fFood"><option value="">No instruction</option><option>before food</option><option>after food</option><option>with food</option><option>empty stomach</option><option>at bedtime</option></select></div>
+  <fieldset class="field full"><legend id="lc1">Colour: <span id="n1"></span></legend><div class="sw" id="sw1"></div></fieldset>
+  <fieldset class="field full" id="c2box"><legend>Second capsule colour: <span id="n2"></span></legend><div class="sw" id="sw2"></div></fieldset>
+  <fieldset class="field full"><legend>Schedule</legend><div class="row2"><label><input type="radio" name="mode" id="mW" value="w" checked style="width:auto;min-height:0"> Repeat on weekdays</label><label><input type="radio" name="mode" id="mD" value="d" style="width:auto;min-height:0"> Specific dates (doctor’s advice)</label></div></fieldset>
+  <fieldset class="field full" id="boxW"><legend>Days</legend><div class="days" id="daysBox"></div></fieldset>
+  <fieldset class="field full" id="boxD" hidden><legend>Pick dates from the calendar</legend><div class="row2" id="datesList"></div><div class="row2"><input type="date" id="fDate" aria-label="Date to add"><button type="button" class="small-btn" id="addDate">+ Add date</button></div></fieldset>
+  <fieldset class="field full"><legend>Reminder times</legend><div class="row2" id="timesList"></div><div class="row2"><input type="time" id="fTime" value="08:00" aria-label="Time to add"><button type="button" class="small-btn" id="addTime">+ Add time</button></div></fieldset>
+  <div class="field full"><label for="fSound">Alarm sound</label><div class="row2"><select id="fSound" style="flex:1 1 12rem"></select><button type="button" class="small-btn" id="prevSound">▶ Preview</button></div></div>
+  <div class="field full"><label for="fNote">Note read aloud at alarm (optional)</label><input type="text" id="fNote" placeholder="e.g. Take with a full glass of water" autocomplete="off"></div>
+  <p class="err" id="formErr" hidden></p>
+  <div class="form-acts"><button type="button" class="btn btn-primary" id="saveBtn">Save medicine</button><button type="button" class="btn btn-ghost" id="cancelEdit" hidden>Cancel edit</button></div>
+ </form>
+ <div><h2>Your medicines</h2><p class="note" id="exampleNote">Sample medicines shown. Edit or delete them.</p></div>
+ <div class="cabinet" id="cabinet"></div>
+</section>
+<section data-view="hist" hidden><h2>History</h2><div class="field" style="max-width:420px"><label for="bkPw">Backup passphrase (optional: encrypts the backup file)</label><input type="password" id="bkPw" autocomplete="new-password"></div><div class="row2"><button class="small-btn" id="bkBtn">⬇ Backup my medicines</button><label class="small-btn" style="display:inline-flex;align-items:center;cursor:pointer">⬆ Restore backup<input type="file" id="rsFile" accept=".json,application/json" hidden></label></div><ul class="hist" id="history"></ul></section>
+<section data-view="man" hidden><h2>User manual</h2><div class="manual">
+<h3>1. Start</h3><p>Open the app and tap <b>Turn on alarms</b> once. Allow notifications when asked. The opening alert tells you how many doses are left and missed.</p>
+<h3>2. Add a medicine</h3><p>Medicines tab. Enter name and dose, choose <b>Tablet</b> (one colour) or <b>Capsule</b> (two colours), then pick reminder times.</p>
+<h3>3. Weekdays or a doctor’s date</h3><p>Choose <b>Repeat on weekdays</b>, or <b>Specific dates</b> and pick each date from the calendar.</p>
+<h3>4. Alarm sound</h3><p>Pick a sound and tap Preview. Each medicine can have its own sound.</p>
+<h3>5. When it rings</h3><p>The screen shows the medicine name, colour and pill picture. Tap <b>I took it</b>, <b>Remind me in 5 minutes</b> or <b>Skip</b>. Doses not answered within 60 minutes are marked Missed.</p>
+<h3>6. Lock screen</h3><p>The app sends a system notification that appears on your lock screen and keeps the screen awake while open. Keep the page open and the phone volume up. Browsers cannot ring when the page is closed.</p>
+<h3>7. About DoseMitra</h3><p>DoseMitra is the upgraded DoseKeeper. Your medicines and history carry over.</p><h3>8. Languages</h3><p>Settings → Language chooses English, Telugu or Hindi. Voice language can be set separately. If your phone has no voice for a language, text is shown instead.</p><h3>9. Safety</h3><p>This is a reminder aid. It does not replace your doctor’s or pharmacist’s advice. Data is saved only in this browser.</p></div></section>
+<section data-view="inv" hidden><h2 data-i="inv">Inventory</h2><p class="note">Stock is an estimate from doses you confirm as taken (1 unit per dose unless you change it). Correct it any time. DoseMitra never changes your dose or schedule.</p>
+<form id="invForm" onsubmit="return false"><div class="field"><label for="invMed">Medicine</label><select id="invMed"></select></div><div class="field"><label for="invQty">Current quantity</label><input type="text" inputmode="numeric" id="invQty"></div><div class="field"><label for="invUnit">Unit (tablets, capsules, bottles…)</label><input type="text" id="invUnit"></div><div class="field"><label for="invUpd">Units per dose</label><input type="text" inputmode="decimal" id="invUpd" value="1"></div><div class="field"><label for="invExp">Expiry date</label><input type="date" id="invExp"></div><div class="field"><label for="invBuy">Purchase date</label><input type="date" id="invBuy"></div><div class="field"><label for="invRe">Low-stock alert at (units)</label><input type="text" inputmode="numeric" id="invRe" placeholder="blank = alert at 7 days left"></div><div class="field"><label for="invPh">Pharmacy / purchase info</label><input type="text" id="invPh"></div><div class="field full"><label for="invAdd">Just bought / refilled (quantity added)</label><input type="text" inputmode="numeric" id="invAdd"></div><p class="err" id="invErr"></p><div class="form-acts"><button type="button" class="btn btn-primary" id="invSave">Save stock</button></div></form>
+<div class="cabinet" id="invList"></div><h3>Refill history</h3><ul class="hist" id="refList"></ul></section>
+<section data-view="find" hidden><h2 data-i="find">Medicine Finder</h2><div class="manual"><div class="row2"><input type="text" id="fq" aria-label="Search medicines" list="fsug" placeholder="Brand, generic, ingredient or category" autocomplete="off"><datalist id="fsug"></datalist><button class="btn btn-primary" id="fgo">Search</button></div>
+<p class="note" style="margin-top:10px"><b>Scanner:</b> take or upload a photo of the pack. Text is read on your device and may be wrong. Never trust colour or shape to identify a pill; confirm with a pharmacist.</p><div class="row2"><label class="small-btn" style="display:inline-flex;align-items:center;cursor:pointer">📷 Scan / upload photo<input type="file" id="scanFile" accept="image/*" capture="environment" hidden></label></div><img id="scanImg" alt="Scanned pack" hidden style="max-width:100%;max-height:200px;border-radius:12px;margin-top:8px"><p class="note" id="scanOut" aria-live="polite"></p></div><div id="fres"></div></section>
+<section data-view="ai" hidden role="dialog" aria-label="DoseMitra AI"><div class="aihd"><h2 data-i="ai">DoseMitra AI</h2><button class="small-btn" id="aiClose" aria-label="Close AI chat">✕ Close</button></div><div class="manual"><p class="note">Explains medicines and helps you use DoseMitra. It does not diagnose, prescribe or change doses. It needs the DoseMitra backend (see README).</p><div class="field"><label for="aiUrl">Backend address</label><input type="text" id="aiUrl" placeholder="http://192.168.1.10:8787/chat"></div><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="aiShare" style="width:22px;height:22px"> Share my medicine list with the AI for this chat</label></div>
+<div id="chatBox" aria-live="polite"></div><div class="row2"><button class="small-btn" data-q="What is paracetamol commonly used for?">What is paracetamol used for?</button><button class="small-btn" data-q="What does PRN mean?">What does PRN mean?</button><button class="small-btn" data-q="How do I add a medicine in DoseMitra?">How do I add a medicine?</button></div>
+<div class="row2"><input type="text" id="aiIn" placeholder="Type or speak your question" aria-label="Your question"><button class="btn btn-primary" id="aiSend">Send</button><button class="small-btn" id="aiMic" aria-label="Speak">🎤</button><button class="small-btn" id="aiClr">Clear</button></div></section>
+<section data-view="doc" hidden><h2 data-i="doc">My Doctor</h2><form onsubmit="return false"><div class="field"><label for="dName">Doctor name</label><input type="text" id="dName"></div><div class="field"><label for="dSpec">Specialisation</label><input type="text" id="dSpec"></div><div class="field"><label for="dPlace">Hospital / clinic</label><input type="text" id="dPlace"></div><div class="field"><label for="dPhone">Phone</label><input type="text" inputmode="tel" id="dPhone"></div><div class="field"><label for="dEmail">Email</label><input type="text" inputmode="email" id="dEmail"></div><div class="field"><label for="dAppt">Appointment</label><input type="datetime-local" id="dAppt"></div><div class="field full"><label for="dNotes">Notes</label><input type="text" id="dNotes"></div><p class="err" id="docErr"></p><div class="form-acts"><button type="button" class="btn btn-primary" id="docSave">Save doctor</button></div></form><div class="cabinet" id="docList"></div>
+<h2>Emergency contact</h2><form onsubmit="return false"><div class="field"><label for="eName">Name</label><input type="text" id="eName"></div><div class="field"><label for="eRel">Relationship</label><input type="text" id="eRel"></div><div class="field full"><label for="ePhone">Phone</label><input type="text" inputmode="tel" id="ePhone"></div><p class="err" id="emErr"></p><div class="form-acts"><button type="button" class="btn btn-primary" id="emSave">Save contact</button></div></form><div class="cabinet" id="emList"></div></section>
+<section data-view="care" hidden><h2 data-i="care">Caregiver</h2><form onsubmit="return false"><p class="note full" style="grid-column:1/-1">Share only if your caregiver agrees and you want this. Nothing is shared unless you tick consent. DoseMitra prepares a text message and <b>you tap Send</b>; it never sends in the background.</p><div class="field"><label for="cgName">Caregiver name</label><input type="text" id="cgName"></div><div class="field"><label for="cgPhone">Phone</label><input type="text" inputmode="tel" id="cgPhone"></div>
+<fieldset class="field full"><legend>What may be shared</legend><label><input type="checkbox" id="cg_missed" style="width:22px;height:22px"> Missed doses</label><label><input type="checkbox" id="cg_low" style="width:22px;height:22px"> Low stock</label><label><input type="checkbox" id="cg_expiry" style="width:22px;height:22px"> Expiry warnings</label><label><input type="checkbox" id="cg_names" style="width:22px;height:22px"> Include medicine names (otherwise just “a medicine”)</label></fieldset>
+<label class="field full" style="flex-direction:row;gap:8px"><input type="checkbox" id="cg_consent" style="width:22px;height:22px"> I consent to share the selected information with this person.</label><p class="err" id="cgErr"></p><div class="form-acts"><button type="button" class="btn btn-primary" id="cgSave">Save</button><button type="button" class="btn btn-ghost" id="cgRevoke">Revoke &amp; delete caregiver</button></div></form></section>
+<section data-view="set" hidden><h2>Settings</h2><div class="manual">
+<div class="setrow"><div><b>Voice reminders</b><p class="note">Speak the medicine name aloud when an alarm rings.</p></div><button class="sw2" id="sVoice" aria-pressed="true">On</button></div>
+<div class="setrow"><div><b>Large text</b><p class="note">Makes all text bigger.</p></div><button class="sw2" id="sLarge" aria-pressed="false">Off</button></div>
+<div class="setrow"><div><b>High contrast</b><p class="note">Stronger colours and borders for easier reading.</p></div><button class="sw2" id="sHc" aria-pressed="false">Off</button></div>
+<div class="setrow"><div><b>Language / భాష / भाषा</b></div><select id="selLang" style="max-width:200px"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div><div class="setrow"><div><b>Voice language</b><p class="note">If a voice is missing, text still shows.</p></div><select id="selVLang" style="max-width:200px"><option value="">Same as app</option><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div><div class="setrow"><div><b>Preview voice</b></div><button class="small-btn" id="vPrev">▶ Preview</button></div>
+<div class="setrow" id="webBox" hidden><div><b>Background reminders (website)</b><p class="note" id="webStat"></p><p class="note">Reminders are sent through your phone's push service, so they can arrive when this page is closed. On iPhone, add DoseMitra to the Home Screen first. Phones may delay web push to save battery; the Android app is more dependable. Medicine names pass through the reminder server and your phone maker's push service.</p><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pushNames" style="width:22px;height:22px"> Show medicine name in notifications</label></div><div style="display:flex;flex-direction:column;gap:8px"><button class="small-btn" id="webOn">Turn on</button><button class="small-btn" id="webOff">Turn off</button><button class="small-btn" id="installBtn" hidden>Install app</button></div></div>
+<div class="setrow" id="natBox" hidden><div><b>Reliable background alarms</b><p class="note" id="natStat"></p><p class="note">Also set Android Settings → Apps → DoseMitra → Battery → Unrestricted. On Xiaomi, Oppo, Vivo or Samsung phones also allow “Autostart” / “Never sleeping apps”, or the phone may silence reminders.</p></div><div style="display:flex;flex-direction:column;gap:8px"><button class="small-btn" id="natPerm">Allow notifications</button><button class="small-btn" id="natExact">Allow exact alarms</button></div></div>
+<div class="setrow"><div><b>Test alarm</b><p class="note">Rings in about 10 seconds so you can check sound and voice.</p></div><button class="btn btn-primary" id="testBtn2">Test alarm</button></div>
+<div class="setrow"><div><b>Backup &amp; restore</b><p class="note">Found under History. Old DoseKeeper backups still work.</p></div><button class="small-btn" data-v="hist">Open History</button></div>
+<p class="note" style="padding-top:10px">DoseMitra helps you remember your medicines. It does not give medical advice. More features (scanner, inventory, AI helper, languages) are coming in later phases.</p></div></section>
+</div>
+<button class="aifab" id="aiFab" aria-label="Open DoseMitra AI chat"><span aria-hidden="true">🤖</span>AI</button><nav class="bnav" id="bnav" aria-label="Main navigation"><button data-v="home"><span aria-hidden="true">🏠</span><i data-i="home">Home</i></button><button data-v="add"><span aria-hidden="true">💊</span><i data-i="meds">Medicines</i></button><button data-v="inv"><span aria-hidden="true">📦</span><i data-i="inv">Inventory</i></button><button data-v="find"><span aria-hidden="true">🔍</span><i data-i="find">Finder</i></button><button id="moreBtn"><span aria-hidden="true">☰</span><i data-i="more">More</i></button></nav><div class="splash" id="splash" role="status"><svg width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="DoseMitra logo"><rect width="48" height="48" rx="12" fill="#fff"/><g transform="rotate(-40 24 24)"><rect x="6" y="16" width="36" height="16" rx="8" fill="#0D8A82"/><path d="M24 16h10a8 8 0 010 16H24z" fill="#0B6E8C"/></g><circle cx="35" cy="35" r="10" fill="#fff"/><path d="M35 29v12M29 35h12" stroke="#E5484D" stroke-width="3.6" stroke-linecap="round"/></svg><h1>DoseMitra</h1><p style="margin:0">Your Smart Medicine Companion</p><p style="margin:0;opacity:.9">Your Health. Your Schedule. Your Companion.</p></div>
+<div class="overlay" id="overlay" role="alertdialog" aria-modal="true" aria-labelledby="aName" hidden><div class="ac"><div class="ring" aria-hidden="true">⏰</div><div class="label" style="color:#fff">Time for your medicine · <span id="aTime"></span></div><div class="aname" id="aName"></div><div class="apill" id="aPill"></div><div id="aDose" style="font-size:1.25rem;font-weight:700"></div><div class="anote" id="aNote" hidden></div>
+<div class="acts2"><button class="big taken" id="aTaken">✓ I took it</button><button class="big snooze" id="aSnooze">Remind me in 5 minutes</button><button class="big skip" id="aSkip">Skip this dose</button></div><div id="aQueue" style="font-weight:700" hidden></div></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+(function(){
+const COL=[["White","#FFFFFF"],["Yellow","#F4C542"],["Red","#E5484D"],["Blue","#3B82F6"],["Green","#4CAF7A"],["Pink","#F4A6C0"],["Orange","#F29E4C"],["Purple","#9B72D0"],["Brown","#8B5E3C"],["Black","#222222"],["Grey","#9CA3AF"],["Peach","#F8C9A0"]];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const cn=h=>{h=String(h).toUpperCase();const e=COL.find(c=>c[1].toUpperCase()===h);if(e)return e[0];const a=rgb(h);let b=COL[0],bd=1e9;COL.forEach(c=>{const x=rgb(c[1]),d=(x[0]-a[0])**2+(x[1]-a[1])**2+(x[2]-a[2])**2;if(d<bd){bd=d;b=c}});return b[0]+" shade"};
+const DAYN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const SND={chime:{n:"Soft chime",t:"sine",f:[523,659,784,1047],d:.25,l:.4,g:.3},bell:{n:"Temple bell",t:"triangle",f:[988,740,988,740],d:.3,l:.5,g:.3},beep:{n:"Classic beep",t:"square",f:[880,880,1175],d:.22,l:.18,g:.12},melody:{n:"Gentle melody",t:"sine",f:[392,392,440,392,523,494],d:.28,l:.3,g:.3},siren:{n:"Loud siren",t:"sawtooth",f:[660,880,660,880],d:.3,l:.28,g:.1},pulse:{n:"Soft pulse",t:"sine",f:[440,440,440],d:.4,l:.25,g:.3}};
+const MISS_MIN=60,SNZ=5;
+const store={get(k,d){try{const v=localStorage.getItem("dk_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("dk_"+k,JSON.stringify(v));return true}catch(e){return false}}};
+const mk=(id,name,dose,type,c1,c2,times,days,food,note)=>({id,name,dose,type,c1,c2,times,days,dates:[],food,note,sound:"chime",sample:true});
+let meds=store.get("meds",null)||[mk("s1","Metformin","1 tablet · 500 mg","tablet","#FFFFFF","#FFFFFF",["08:00","20:00"],[0,1,2,3,4,5,6],"after food",""),mk("s2","Amlodipine","1 tablet · 5 mg","tablet","#F4C542","#F4C542",["09:00"],[0,1,2,3,4,5,6],"","For blood pressure"),mk("s3","Vitamin D3","1 capsule · 60,000 IU","capsule","#F29E4C","#FFFFFF",["13:30"],[0],"with food","")];
+meds=meds.map(m=>m.c1?m:Object.assign({},m,{type:"tablet",c1:m.color||"#FFFFFF",c2:m.color||"#FFFFFF",dates:[],sound:"chime"}));
+let log=store.get("log",{}),snooze=store.get("snooze",{}),prefs=store.get("prefs",{voice:true,large:false});
+let armed=false,active=null,queue=[],ac=null,beepT=null,speakT=null,wl=null,testDose=null,view="home",dismissed=false;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fmt12=hm=>{const[h,m]=hm.split(":").map(Number);return((h%12)||12)+":"+pad(m)+" "+(h<12?"AM":"PM")};
+let aiOpen=false;let warned=false;const save=()=>{const ok=store.set("meds",meds);store.set("log",log);store.set("snooze",snooze);store.set("prefs",prefs);try{saveX();schedSoon()}catch(e){}if(!ok&&!warned){warned=true;toast("⚠ This browser blocks saving. Open the file directly in Chrome or Safari, and use Backup in History.")}};
+function pill(m,s){s=s||24;const o='stroke="rgba(0,0,0,.35)" stroke-width="1"';
+ return m.type==="capsule"?'<svg class="pillsvg" width="'+s*1.8+'" height="'+s+'" viewBox="0 0 36 20" aria-hidden="true"><path d="M10 1h8v18h-8a9 9 0 0 1 0-18z" fill="'+m.c1+'" '+o+'/><path d="M18 1h8a9 9 0 0 1 0 18h-8z" fill="'+m.c2+'" '+o+'/></svg>':'<svg class="pillsvg" width="'+s+'" height="'+s+'" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="'+m.c1+'" '+o+'/><path d="M4 10h12" stroke="rgba(0,0,0,.25)"/></svg>'}
+const plabel=m=>m.type==="capsule"?(m.c1===m.c2?cn(m.c1):cn(m.c1)+" & "+cn(m.c2))+" capsule":cn(m.c1)+" tablet";
+function dosesFor(date){const out=[],dow=date.getDay(),day=dkey(date);
+ meds.forEach(m=>{const on=m.dates&&m.dates.length?m.dates.includes(day):m.days.includes(dow);if(!on||m.archived)return;m.times.forEach(t=>{const[h,mi]=t.split(":").map(Number);const due=new Date(date);due.setHours(h,mi,0,0);out.push({key:day+"|"+m.id+"|"+t,med:m,time:t,due:due.getTime()})})});
+ if(testDose&&dkey(new Date(testDose.due))===day)out.push(testDose);return out.sort((a,b)=>a.due-b.due)}
+function statusOf(d,now){const l=log[d.key];if(l)return l.status;if(now<d.due)return"upcoming";if(now-d.due>MISS_MIN*6e4)return"missed";return"due"}
+/* sound */
+function ensureAudio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}}
+function play(id){ensureAudio();if(!ac)return;const s=SND[id]||SND.chime,t0=ac.currentTime;
+ s.f.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*s.d;o.type=s.t;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(s.g,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+s.l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+s.l+.05)})}
+function speak(x){if(!prefs.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.rate=.9;setV(u);speechSynthesis.speak(u)}catch(e){}}
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate([400,200,400,200,800])}catch(e){}};
+async function keepAwake(){try{if("wakeLock"in navigator&&document.visibilityState==="visible")wl=await navigator.wakeLock.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(armed&&document.visibilityState==="visible")keepAwake()});
+const aSpeech=d=>{const m=d.med;return Vt("remind")+" "+m.name+", "+plabel(m)+", "+m.dose.replace(/·/g,",").replace(/mg/g,"milligrams")+", "+fmt12(d.time)+(m.food?", "+m.food:"")+"."+(m.note?" "+m.note:"")};
+/* alarm */
+function shade(h){const[a,b,c]=rgb(h),L=(.299*a+.587*b+.114*c)/255,f=L>.5?.62:1.6;return"#"+[a,b,c].map(v=>pad0(Math.min(255,Math.round(L>.5?v*f:v*f+60)))).join("")}
+function pad0(n){return n.toString(16).padStart(2,"0")}
+function openAlarm(d){active=d;const m=d.med;$("overlay").style.setProperty("--p1",m.c1);$("overlay").style.setProperty("--p2",m.type==="capsule"&&m.c2.toUpperCase()!==m.c1.toUpperCase()?m.c2:shade(m.c1));
+ $("aTime").textContent=fmt12(d.time);$("aName").textContent=m.name;$("aPill").innerHTML=pill(m,34)+"<span>"+esc(plabel(m))+"</span>";$("aDose").textContent=m.dose+(m.food?" · "+m.food:"");
+ $("aNote").textContent=m.note||"";$("aNote").hidden=!m.note;$("aQueue").hidden=!queue.length;$("aQueue").textContent=queue.length?"+"+queue.length+" more due after this":"";
+ $("overlay").hidden=false;$("aTaken").focus();const sid=m.sound||"chime";play(sid);vib();speak(aSpeech(d));
+ clearInterval(beepT);clearInterval(speakT);beepT=setInterval(()=>{play(sid);vib()},2600);speakT=setInterval(()=>speak(aSpeech(d)),20000);
+ try{if("Notification"in window&&Notification.permission==="granted")new Notification("💊 "+m.name+" · "+plabel(m),{body:m.dose+(m.food?" · "+m.food:""),requireInteraction:true,vibrate:[400,200,400],tag:d.key})}catch(e){}}
+function closeAlarm(){clearInterval(beepT);clearInterval(speakT);try{speechSynthesis.cancel()}catch(e){}$("overlay").hidden=true;active=null;if(queue.length){const n=queue.shift();setTimeout(()=>openAlarm(n),400)}}
+function act(s){if(!active)return;const d=active;
+ if(s==="snooze"){snooze[d.key]=Date.now()+SNZ*6e4;toast("Okay. I'll remind you again in "+SNZ+" minutes.");speak(Vt("snooze"))}
+ else{log[d.key]={status:s,at:Date.now(),name:d.med.name,dose:d.med.dose,time:d.time};delete snooze[d.key];toast(d.med.name+(s==="taken"?" marked as taken.":" skipped."));if(s==="taken")speak(Vt("taken").replace("X",d.med.name))}
+ save();closeAlarm();render()}
+$("aTaken").onclick=()=>act("taken");$("aSnooze").onclick=()=>act("snooze");$("aSkip").onclick=()=>act("skipped");
+function checkDue(){const now=Date.now();dosesFor(new Date()).forEach(d=>{const s=statusOf(d,now);
+ if(s==="missed"&&!log[d.key]&&now-d.due<MISS_MIN*6e4+12e4){log[d.key]={status:"missed",at:now,name:d.med.name,dose:d.med.dose,time:d.time};save();if(armed)speak(Vt("missed").replace("X",d.med.name))}
+ if(s!=="due"||(snooze[d.key]&&now<snooze[d.key])||!armed||(active&&active.key===d.key)||queue.some(q=>q.key===d.key))return;
+ if(active)queue.push(d);else openAlarm(d)})}
+/* render */
+function row(d,now){const s=statusOf(d,now),m=d.med,sn=snooze[d.key]&&now<snooze[d.key],l=log[d.key];
+ const tt={taken:"Taken "+(l?new Date(l.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):""),missed:"Missed",skipped:"Skipped",upcoming:"Upcoming",due:sn?"Snoozed":"Due now"}[s];
+ const b=(s==="taken"||s==="skipped")?'<button class="small-btn" data-undo="'+esc(d.key)+'">Undo</button>':'<button class="small-btn" data-take="'+esc(d.key)+'">Mark taken</button>';
+ return'<li class="dose" data-s="'+s+'">'+pill(m,26)+'<span class="t tnum">'+fmt12(d.time)+'</span><div class="info"><strong>'+esc(m.name)+'</strong><div>'+esc(plabel(m))+' · '+esc(m.dose)+(m.food?' · '+esc(m.food):'')+'</div></div><div class="status"><span class="tag '+s+'">'+tt+'</span>'+b+'</div></li>'}
+function render(){try{ext()}catch(e){console.error(e)}const now=Date.now(),today=dosesFor(new Date()),S=d=>statusOf(d,now);
+ const G=[["Left",d=>["due","upcoming"].includes(S(d))],["Missed",d=>S(d)==="missed"],["Done",d=>["taken","skipped"].includes(S(d))]];
+ $("timeline").innerHTML=today.length?G.map(([n,f])=>{const x=today.filter(f);return x.length?'<div><h3 style="margin-bottom:8px">'+n+' ('+x.length+')</h3><ul class="timeline">'+x.map(d=>row(d,now)).join("")+'</ul></div>':""}).join(""):'<div class="empty">No doses scheduled today.</div>';
+ const left=today.filter(G[0][1]).length,miss=today.filter(G[1][1]).length,tk=today.filter(d=>S(d)==="taken").length;
+ $("sTaken").textContent=tk+" / "+today.length;$("sLeft").textContent=left;$("sMiss").textContent=miss;
+ $("openAlert").hidden=dismissed;$("oaText").innerHTML="👋 Welcome back. <b>"+left+"</b> dose"+(left===1?"":"s")+" left today and <b>"+miss+"</b> missed.";
+ let nx=null;for(let i=0;i<60&&!nx;i++){const dt=new Date();dt.setDate(dt.getDate()+i);nx=dosesFor(dt).find(d=>["upcoming","due"].includes(S(d)))}
+ const nc=$("nextCard");if(!nx)nc.innerHTML='<span class="label">Next dose</span><span class="name">Nothing scheduled</span><span>Add a medicine to get reminders.</span>';
+ else{const mins=Math.max(0,Math.round((nx.due-now)/6e4)),h=Math.floor(mins/60);nc.innerHTML='<span class="label">Next dose · '+(dkey(new Date(nx.due))===dkey(new Date())?"Today":new Date(nx.due).toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"}))+' '+fmt12(nx.time)+'</span><span class="name">'+esc(nx.med.name)+'</span><span class="pl"><span style="background:#fff;border-radius:99px;padding:4px 10px;display:flex">'+pill(nx.med,20)+'</span>'+esc(plabel(nx.med))+'</span><span style="font-weight:700">'+(nx.due<=now?"Due now":"in "+(h?h+" h ":"")+mins%60+" min")+'</span>'}
+ $("exampleNote").hidden=!meds.some(m=>m.sample);
+ $("cabinet").innerHTML=meds.length?meds.map(m=>'<div class="med"><h3>'+esc(m.name)+(m.sample?' <span class="tag upcoming">Example</span>':'')+'</h3><div class="row" style="display:flex;gap:8px;align-items:center">'+pill(m,22)+esc(plabel(m))+'</div><div class="row">'+esc(m.dose)+(m.food?' · '+esc(m.food):'')+'</div><div class="row tnum">'+m.times.map(fmt12).join(", ")+'</div><div class="row">'+(m.dates&&m.dates.length?"Dates: "+m.dates.map(x=>x.slice(5)).join(", "):m.days.length===7?"Every day":m.days.map(i=>DAYN[i]).join(", "))+' · 🔔 '+esc((SND[m.sound]||SND.chime).n)+'</div><div class="acts"><button class="small-btn" data-edit="'+m.id+'">Edit</button><button class="small-btn" data-del="'+m.id+'">Delete</button></div></div>').join(""):'<div class="empty">No medicines yet.</div>';
+ const h=Object.entries(log).sort((a,b)=>b[1].at-a[1].at).slice(0,150);
+ $("history").innerHTML=h.length?h.map(([k,v])=>'<li><span><span class="tag '+v.status+'">'+v.status[0].toUpperCase()+v.status.slice(1)+'</span> '+esc(v.name||"")+' <span class="note">'+esc(v.dose||"")+'</span></span><span class="note tnum">'+k.split("|")[0]+' · '+fmt12(v.time||k.split("|")[2])+'</span></li>').join(""):'<li><span class="note">Doses you take, skip or miss will be listed here.</span></li>'}
+function tick(){const n=new Date();const hr=n.getHours();$("greet").textContent=L(hr<12?"gm":hr<17?"ga":"ge")+" 👋";$("greetDate").textContent=n.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("clockTime").textContent=n.toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"});$("clockDate").textContent=n.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})}
+/* menu */
+function openAI(){aiOpen=true;const e=document.querySelector("[data-view=ai]");e.hidden=false;e.classList.add("pop");$("drawer").hidden=true;$("aiFab").hidden=true;try{ext()}catch(x){}setTimeout(()=>$("aiIn").focus(),50)}
+function closeAI(){aiOpen=false;const e=document.querySelector("[data-view=ai]");e.hidden=true;e.classList.remove("pop");$("aiFab").hidden=false}
+function go(v){if(v==="ai"){openAI();return}if(v==="care")drawCare();view=v;document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v&&!(s.dataset.view==="ai"&&aiOpen));document.querySelectorAll("#drawer nav button,#bnav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));$("drawer").hidden=true;$("menuBtn").setAttribute("aria-expanded","false");scrollTo(0,0);try{ext()}catch(e){}}
+$("menuBtn").onclick=()=>{$("drawer").hidden=false;$("menuBtn").setAttribute("aria-expanded","true")};$("dBack").onclick=()=>{$("drawer").hidden=true};
+$("moreBtn").onclick=()=>$("menuBtn").click();$("bnav").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v)});document.addEventListener("click",e=>{const b=e.target.closest(".setrow [data-v]");if(b)go(b.dataset.v)});$("drawer").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v)});$("oaX").onclick=()=>{dismissed=true;render()};
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.take){const d=dosesFor(new Date()).find(x=>x.key===t.dataset.take);if(d){log[d.key]={status:"taken",at:Date.now(),name:d.med.name,dose:d.med.dose,time:d.time};delete snooze[d.key];queue=queue.filter(q=>q.key!==d.key);save();render();toast(d.med.name+" marked as taken.")}}
+ if(t.dataset.undo){delete log[t.dataset.undo];save();render()}
+ if(t.dataset.del){if(t.dataset.confirm){meds=meds.filter(m=>m.id!==t.dataset.del);save();render();toast("Medicine deleted.")}else{t.dataset.confirm="1";t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.confirm;t.textContent="Delete"}},3500)}}
+ if(t.dataset.edit)startEdit(t.dataset.edit)});
+/* form */
+let touchedT=false,fTimes=["08:00"],fDates=[],editId=null,F={c1:"#FFFFFF",c2:"#E5484D"};
+$("daysBox").innerHTML=DAYN.map((d,i)=>'<label><input type="checkbox" id="fDay'+i+'" value="'+i+'" checked>'+d+'</label>').join("");
+$("fSound").innerHTML=Object.entries(SND).map(([k,v])=>'<option value="'+k+'">'+v.n+'</option>').join("");
+$("fDate").min=dkey(new Date());
+function drawSw(){["1","2"].forEach(k=>{$("sw"+k).innerHTML=COL.map(c=>'<button type="button" data-sw="'+k+'" data-c="'+c[1]+'" style="background:'+c[1]+'" title="'+c[0]+'" aria-label="'+c[0]+'" aria-pressed="'+(F["c"+k].toUpperCase()===c[1].toUpperCase())+'"></button>').join("")+'<label class="cp" title="Pick any colour"><input type="color" data-cp="'+k+'" value="'+F["c"+k].toLowerCase()+'"><span>🎨 Any colour</span></label>';$("n"+k).textContent=cn(F["c"+k])});$("c2box").hidden=$("fType").value!=="capsule";$("lc1").firstChild.textContent=$("fType").value==="capsule"?"First capsule colour: ":"Tablet colour: "}
+document.querySelector("#medForm").addEventListener("click",e=>{const b=e.target.closest("[data-sw]");if(b){F["c"+b.dataset.sw]=b.dataset.c;drawSw()}});
+$("medForm").addEventListener("change",e=>{const c=e.target.closest("[data-cp]");if(c){F["c"+c.dataset.cp]=c.value.toUpperCase();drawSw()}});
+$("fType").onchange=drawSw;
+function setMode(){const d=$("mD").checked;$("boxD").hidden=!d;$("boxW").hidden=d}$("mW").onchange=$("mD").onchange=setMode;
+function chips(el,arr,attr,f){el.innerHTML=arr.length?arr.map((t,i)=>'<span class="chip tnum">'+f(t)+'<button type="button" '+attr+'="'+i+'" aria-label="Remove">×</button></span>').join(""):'<span class="note">None added yet.</span>'}
+function drawLists(){chips($("timesList"),fTimes,"data-rt",fmt12);chips($("datesList"),fDates,"data-rd",x=>new Date(x+"T00:00").toLocaleDateString([],{weekday:"short",day:"numeric",month:"short",year:"numeric"}))}
+$("timesList").onclick=e=>{const b=e.target.closest("[data-rt]");if(b){fTimes.splice(+b.dataset.rt,1);drawLists()}};$("datesList").onclick=e=>{const b=e.target.closest("[data-rd]");if(b){fDates.splice(+b.dataset.rd,1);drawLists()}};
+$("fTime").oninput=()=>{touchedT=true};$("addTime").onclick=()=>{touchedT=false;const v=$("fTime").value;if(v&&!fTimes.includes(v)){fTimes.push(v);fTimes.sort();drawLists()}};
+$("addDate").onclick=()=>{const v=$("fDate").value;if(v&&!fDates.includes(v)){fDates.push(v);fDates.sort();drawLists()}};
+$("prevSound").onclick=()=>play($("fSound").value);
+function resetForm(){touchedT=false;$("medForm").reset();fTimes=["08:00"];fDates=[];editId=null;F={c1:"#FFFFFF",c2:"#E5484D"};drawSw();drawLists();setMode();$("saveBtn").textContent="Save medicine";$("cancelEdit").hidden=true;$("formErr").hidden=true;$("hAdd").textContent="Add new medicine"}
+function startEdit(id){const m=meds.find(x=>x.id===id);if(!m)return;go("add");editId=id;$("fName").value=m.name;$("fDose").value=m.dose;$("fFood").value=m.food;$("fNote").value=m.note||"";$("fType").value=m.type;$("fSound").value=m.sound||"chime";F={c1:m.c1,c2:m.c2};fTimes=[...m.times];fDates=[...(m.dates||[])];
+ DAYN.forEach((_,i)=>$("fDay"+i).checked=m.days.includes(i));$("mD").checked=fDates.length>0;$("mW").checked=!fDates.length;drawSw();drawLists();setMode();$("saveBtn").textContent="Save changes";$("cancelEdit").hidden=false;$("hAdd").textContent="Edit "+m.name}
+$("cancelEdit").onclick=resetForm;
+function saveMed(e){if(e&&e.preventDefault)e.preventDefault();
+ const ft=$("fTime").value,fd=$("fDate").value;if(touchedT&&ft&&!fTimes.includes(ft)){fTimes.push(ft);fTimes.sort()}if($("mD").checked&&fd&&!fDates.includes(fd)){fDates.push(fd);fDates.sort()}
+ const name=$("fName").value.trim(),dose=$("fDose").value.trim(),byDate=$("mD").checked,days=DAYN.map((_,i)=>i).filter(i=>$("fDay"+i).checked);
+ const err=!name?"Enter the medicine name.":!dose?"Enter the dose, for example “1 tablet”.":!fTimes.length?"Add at least one reminder time.":byDate?(!fDates.length?"Pick at least one date.":""):!days.length?"Pick at least one day.":"";
+ if(err){$("formErr").textContent=err;$("formErr").hidden=false;return}
+ const type=$("fType").value,rec={id:editId||"m"+Date.now(),name,dose,type,c1:F.c1,c2:type==="capsule"?F.c2:F.c1,times:[...fTimes],days:byDate?[]:days,dates:byDate?[...fDates]:[],food:$("fFood").value,note:$("fNote").value.trim(),sound:$("fSound").value};
+ if(editId)meds=meds.map(m=>m.id===editId?rec:m);else meds.push(rec);
+ save();toast(editId?"Changes saved.":name+" added ("+plabel(rec)+").");resetForm();render();$("cabinet").scrollIntoView({behavior:"smooth",block:"center"})}
+$("medForm").addEventListener("submit",saveMed);$("saveBtn").addEventListener("click",saveMed);
+window.addEventListener("error",ev=>{$("formErr").textContent="Something went wrong: "+ev.message;$("formErr").hidden=false});
+$("bkBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"DoseMitra",v:2,meds,log,docs,emer,refills})],{type:"application/json"}));a.download="dosemitra-backup.json";a.click();toast("Backup downloaded.")};
+$("rsFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(Array.isArray(d.meds)&&d.meds.every(okMed)){meds=d.meds;log=d.log||{};docs=Array.isArray(d.docs)?d.docs:[];emer=Array.isArray(d.emer)?d.emer:[];refills=Array.isArray(d.refills)?d.refills:[];save();render();toast("Backup restored.")}else toast("That file is not a DoseMitra or DoseKeeper backup.")}).catch(()=>toast("Could not read that file."))};
+/* arm */
+async function arm(){armed=true;ensureAudio();play("chime");keepAwake();try{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
+ $("armBanner").hidden=true;toast("Alarms are on. Keep this page open.");checkDue()}
+$("armBtn").onclick=arm;
+$("testBtn").onclick=()=>{if(!armed)arm();const due=new Date(Date.now()+1e4);due.setSeconds(due.getSeconds(),0);
+ testDose={key:dkey(due)+"|test|"+due.getTime(),med:{id:"test",name:"Test reminder",dose:"1 tablet",type:"capsule",c1:"#3B82F6",c2:"#FFFFFF",food:"after food",note:"This is a test alarm.",sound:$("fSound").value||"chime"},time:pad(due.getHours())+":"+pad(due.getMinutes()),due:due.getTime()};
+ render();toast("Test alarm will ring in about 10 seconds.")};
+function applyPrefs(){document.documentElement.classList.toggle("hc",!!prefs.hc);[["sVoice",prefs.voice],["sLarge",prefs.large],["sHc",prefs.hc]].forEach(([i,v])=>{$(i).setAttribute("aria-pressed",!!v);$(i).textContent=v?"On":"Off"});$("tVoice").setAttribute("aria-pressed",prefs.voice);$("tVoice").textContent=prefs.voice?"🔊":"🔇";$("tText").setAttribute("aria-pressed",prefs.large);document.documentElement.style.setProperty("--scale",prefs.large?1.25:1)}
+$("tVoice").onclick=()=>{prefs.voice=!prefs.voice;if(!prefs.voice)try{speechSynthesis.cancel()}catch(e){}save();applyPrefs();toast(prefs.voice?"Voice reminders on.":"Voice reminders off.")};
+$("tText").onclick=()=>{prefs.large=!prefs.large;save();applyPrefs()};
+let tT=null;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,3200)}
+/* ===== DoseMitra extensions: i18n, inventory, finder/scanner, doctors, AI ===== */
+const T={en:{home:"Home",meds:"Medicines",inv:"Inventory",find:"Medicine Finder",ai:"DoseMitra AI",doc:"My Doctor",hist:"History",set:"Settings",man:"User manual",more:"More",gm:"Good morning",ga:"Good afternoon",ge:"Good evening",taken:"Taken",pend:"Pending",miss:"Missed",sched:"Today's schedule"},
+te:{home:"హోమ్",meds:"మందులు",inv:"నిల్వ",find:"మందుల శోధన",ai:"DoseMitra AI",doc:"నా డాక్టర్",hist:"చరిత్ర",set:"సెట్టింగ్‌లు",man:"వినియోగ గైడ్",more:"మరిన్ని",gm:"శుభోదయం",ga:"శుభ మధ్యాహ్నం",ge:"శుభ సాయంత్రం",taken:"తీసుకున్నవి",pend:"మిగిలినవి",miss:"మిస్ అయినవి",sched:"నేటి షెడ్యూల్"},
+hi:{home:"होम",meds:"दवाइयाँ",inv:"भंडार",find:"दवा खोज",ai:"DoseMitra AI",doc:"मेरे डॉक्टर",hist:"इतिहास",set:"सेटिंग्स",man:"उपयोग गाइड",more:"और",gm:"सुप्रभात",ga:"शुभ दोपहर",ge:"शुभ संध्या",taken:"ली गई",pend:"बाकी",miss:"छूटी",sched:"आज का कार्यक्रम"}};
+const V={en:{remind:"Hello! It is time to take your medicine. Please take your scheduled dose.",taken:"Well done. X recorded.",snooze:"Okay. I will remind you again in 5 minutes.",missed:"You missed your dose of X.",expiry:"X expires soon.",low:"X stock is low."},
+te:{remind:"నమస్కారం! మీ మందు వేసుకునే సమయం అయింది. దయచేసి మీ షెడ్యూల్ ప్రకారం మందు తీసుకోండి.",taken:"బాగుంది. X నమోదు చేయబడింది.",snooze:"సరే. 5 నిమిషాల తర్వాత మళ్లీ గుర్తు చేస్తాను.",missed:"మీరు X మందు వేసుకోవడం మిస్ అయ్యారు.",expiry:"X గడువు త్వరలో ముగుస్తుంది.",low:"X నిల్వ తక్కువగా ఉంది."},
+hi:{remind:"नमस्ते! आपकी दवा लेने का समय हो गया है। कृपया अपनी निर्धारित दवा लें।",taken:"बहुत अच्छा। X दर्ज किया गया।",snooze:"ठीक है। मैं 5 मिनट बाद फिर याद दिलाऊँगा।",missed:"आपकी X दवा छूट गई है।",expiry:"X की समाप्ति तिथि निकट है।",low:"X का स्टॉक कम है।"}};
+const LC={en:"en-IN",te:"te-IN",hi:"hi-IN"};
+const L=k=>(T[prefs.lang]||T.en)[k]||T.en[k]||k;
+const vl=()=>prefs.vlang||prefs.lang||"en";const Vt=k=>(V[vl()]||V.en)[k];
+let noVoiceShown=false;
+function setV(u){const c=vl();u.lang=LC[c];try{const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().replace("_","-").startsWith(c));if(v)u.voice=v;else if(c!=="en"&&!noVoiceShown){noVoiceShown=true;toast("No "+(c==="te"?"Telugu":"Hindi")+" voice found on this device. Showing text only; install the voice in your phone's text-to-speech settings.")}}catch(e){}}
+let docs=store.get("docs",[]),emer=store.get("emer",[]),refills=store.get("refills",[]),chat=store.get("chat",[]);
+const saveX=()=>{store.set("docs",docs);store.set("emer",emer);store.set("refills",refills);store.set("chat",chat.slice(-60))};
+const okMed=m=>m&&typeof m.name==="string"&&Array.isArray(m.times)&&Array.isArray(m.days);
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const dayDiff=s=>Math.ceil((new Date(s+"T00:00")-today0())/864e5);
+function rem(m){if(m.qty==null||m.qty==="")return null;const n=Object.entries(log).filter(([k,v])=>v.status==="taken"&&k.split("|")[1]===m.id&&v.at>=(m.sinceTs||0)).length;return Math.max(0,m.qty-n*(m.upd||1))}
+function dleft(m){const r=rem(m);if(r==null||(m.dates&&m.dates.length))return null;const pd=m.times.length*m.days.length/7*(m.upd||1);return pd?Math.floor(r/pd):null}
+function lowQ(m){const r=rem(m);if(r==null)return false;const d=dleft(m);return m.reorder>0?r<=m.reorder:(d!=null&&d<=7)}
+function alerts(){const a=[];meds.filter(m=>!m.archived).forEach(m=>{if(m.expiry){const d=dayDiff(m.expiry);if(d<0)a.push({k:"x"+m.id,t:"⛔ "+m.name+": EXPIRED "+(-d)+" day(s) ago. Do not use.",v:"expiry",n:m.name});else if(d<=30)a.push({k:"e"+m.id+(d<=7?7:d<=15?15:30),t:"⚠️ "+m.name+": expires in "+d+" day(s) ("+m.expiry+")",v:"expiry",n:m.name})}
+ if(lowQ(m)){const d=dleft(m);a.push({k:"l"+m.id,t:"📦 "+m.name+": low stock, about "+rem(m)+" "+(m.unit||"left")+(d!=null?" (~"+d+" days)":"")+". Reorder soon.",v:"low",n:m.name})}});
+ docs.forEach(x=>{if(x.appt){const t=new Date(x.appt)-Date.now();if(t>0&&t<864e5)a.push({k:"a"+x.id,t:"🩺 Appointment with "+x.name+" at "+new Date(x.appt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),v:null})}});return a}
+function ext(){
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=L(e.dataset.i));
+ $("selLang").value=prefs.lang||"en";$("selVLang").value=prefs.vlang||"";
+ const al=alerts();$("dashAlerts").innerHTML=al.length?'<h3>Alerts</h3>'+al.map(x=>'<div class="oalert" style="margin-top:8px"><p>'+esc(x.t)+'</p></div>').join(""):"";
+ al.forEach(x=>{if(x.v)cgQueue(x.v==="low"?"low":"expiry",x.k,x.n)});$("dashAlerts").insertAdjacentHTML("beforeend",cgHtml());if(armed){const xn=store.get("xn",{}),k0=dkey(new Date());al.forEach(x=>{if(x.v&&xn[x.k]!==k0){xn[x.k]=k0;speak(Vt(x.v).replace("X",x.n));try{if(Notification.permission==="granted")new Notification("DoseMitra",{body:x.t})}catch(e){}}});store.set("xn",xn)}
+ const sel=$("invMed");const cur=sel.value;sel.innerHTML=meds.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>').join("");if(cur)sel.value=cur;
+ $("invList").innerHTML=meds.length?meds.map(m=>{const r=rem(m),d=dleft(m),e=m.expiry?dayDiff(m.expiry):null;return'<div class="med"><h3>'+esc(m.name)+(m.archived?' <span class="tag skipped">Archived</span>':'')+'</h3><div class="row">Stock: <b>'+(r==null?"not set":r+" "+esc(m.unit||"units"))+'</b>'+(d!=null?" · about "+d+" days left (estimate)":"")+(lowQ(m)?" · ⚠ LOW":"")+'</div><div class="row">Expiry: '+(m.expiry?esc(m.expiry)+(e<0?" · ⛔ EXPIRED":e<=30?" · ⚠ "+e+" days left":""):"not set")+'</div><div class="row">'+(m.pharmacy?"Pharmacy: "+esc(m.pharmacy)+" · ":"")+(m.buy?"Bought: "+esc(m.buy):"")+'</div><div class="acts"><button class="small-btn" data-ie="'+esc(m.id)+'">Edit stock</button><button class="small-btn" data-ia="'+esc(m.id)+'">'+(m.archived?"Restore":"Archive")+'</button></div></div>'}).join(""):'<div class="empty">Add a medicine first.</div>';
+ $("refList").innerHTML=refills.length?refills.slice().reverse().slice(0,40).map(r=>'<li><span>'+esc(r.name)+' +'+esc(r.qty)+'</span><span class="note">'+esc(r.date)+(r.pharmacy?" · "+esc(r.pharmacy):"")+'</span></li>').join(""):'<li><span class="note">Refills you record will appear here.</span></li>';
+ $("docList").innerHTML=docs.length?docs.map(x=>'<div class="med"><h3>'+esc(x.name)+'</h3><div class="row">'+esc(x.spec||"")+(x.place?" · "+esc(x.place):"")+'</div>'+(x.appt?'<div class="row">📅 '+esc(new Date(x.appt).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}))+'</div>':"")+(x.notes?'<div class="row">'+esc(x.notes)+'</div>':"")+'<div class="acts">'+(x.phone?'<a class="small-btn" href="tel:'+esc(x.phone.replace(/[^+\d]/g,""))+'">📞 Call</a>':"")+(x.email?'<a class="small-btn" href="mailto:'+esc(x.email)+'">✉️ Email</a>':"")+'<button class="small-btn" data-dd="'+esc(x.id)+'">Delete</button></div></div>').join(""):'<div class="empty">No doctors saved yet. Add details you know or have confirmed.</div>';
+ $("emList").innerHTML=emer.length?emer.map(x=>'<div class="med"><h3>🚨 '+esc(x.name)+'</h3><div class="row">'+esc(x.rel||"")+'</div><div class="acts"><a class="small-btn" href="tel:'+esc(x.phone.replace(/[^+\d]/g,""))+'">📞 Call</a><button class="small-btn" data-ed="'+esc(x.id)+'">Delete</button></div></div>').join(""):'<div class="empty">No emergency contact saved.</div>';
+ $("chatBox").innerHTML=chat.length?chat.map(c=>'<div class="bub '+c.r+'">'+esc(c.t)+(c.r==="bot"?'<small>AI-generated explanation, not verified medical advice. Ask your doctor or pharmacist.</small>':"")+'</div>').join(""):'<div class="note">Ask about a medicine, a medical word, your schedule, or how to use DoseMitra.</div>';$("chatBox").scrollTop=1e9}
+/* settings */
+$("selLang").onchange=()=>{prefs.lang=$("selLang").value;document.documentElement.lang=prefs.lang;save();render()};
+$("selVLang").onchange=()=>{prefs.vlang=$("selVLang").value;save()};
+$("vPrev").onclick=()=>{const was=prefs.voice;prefs.voice=true;speak(Vt("remind"));prefs.voice=was;toast(Vt("remind"))};
+/* inventory */
+$("invSave").onclick=()=>{const m=meds.find(x=>x.id===$("invMed").value);if(!m){toast("Add a medicine first.");return}
+ const add=+$("invAdd").value||0,q=$("invQty").value;if(add<0||(q!==""&&+q<0)){$("invErr").textContent="Quantities cannot be negative.";return}$("invErr").textContent="";
+ const base=add>0?(rem(m)||0)+add:(q===""?m.qty:+q);if(base!==m.qty||add>0){m.qty=base;m.sinceTs=Date.now()}
+ m.unit=$("invUnit").value.trim()||m.unit||"tablets";m.upd=+$("invUpd").value||1;m.expiry=$("invExp").value;m.buy=$("invBuy").value;m.reorder=+$("invRe").value||0;m.pharmacy=$("invPh").value.trim();
+ if(add>0)refills.push({id:"r"+Date.now(),name:m.name,qty:add,date:dkey(new Date()),pharmacy:m.pharmacy});
+ save();saveX();$("invAdd").value="";toast("Stock saved. Remaining stock is an estimate you can correct.");render()};
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.ie){const m=meds.find(x=>x.id===t.dataset.ie);$("invMed").value=m.id;$("invQty").value=rem(m)??"";$("invUnit").value=m.unit||"";$("invUpd").value=m.upd||1;$("invExp").value=m.expiry||"";$("invBuy").value=m.buy||"";$("invRe").value=m.reorder||"";$("invPh").value=m.pharmacy||"";$("invForm").scrollIntoView({behavior:"smooth"})}
+ if(t.dataset.ia){const m=meds.find(x=>x.id===t.dataset.ia);m.archived=!m.archived;save();render();toast(m.archived?"Archived. Reminders stopped for "+m.name+".":m.name+" restored.")}
+ if(t.dataset.dd){docs=docs.filter(x=>x.id!==t.dataset.dd);saveX();render()}
+ if(t.dataset.ed){emer=emer.filter(x=>x.id!==t.dataset.ed);saveX();render()}});
+/* doctors */
+$("docSave").onclick=()=>{const n=$("dName").value.trim(),ph=$("dPhone").value.trim(),em=$("dEmail").value.trim();if(!n){$("docErr").textContent="Enter the doctor's name.";return}
+ if(em&&!/^\S+@\S+\.\S+$/.test(em)){$("docErr").textContent="Email looks incorrect.";return}$("docErr").textContent="";
+ docs.push({id:"d"+Date.now(),name:n,spec:$("dSpec").value.trim(),place:$("dPlace").value.trim(),phone:ph,email:em,appt:$("dAppt").value,notes:$("dNotes").value.trim()});
+ ["dName","dSpec","dPlace","dPhone","dEmail","dAppt","dNotes"].forEach(i=>$(i).value="");saveX();render();toast("Doctor saved.")};
+$("emSave").onclick=()=>{const n=$("eName").value.trim(),p=$("ePhone").value.trim();if(!n||!p){$("emErr").textContent="Enter name and phone number.";return}$("emErr").textContent="";
+ emer.push({id:"e"+Date.now(),name:n,rel:$("eRel").value.trim(),phone:p});["eName","eRel","ePhone"].forEach(i=>$(i).value="");saveX();render()};
+/* finder + scanner (openFDA drug labels: US FDA data) */
+const FDA="https://api.fda.gov/drug/label.json";let sT=null,lastRes=null;
+const q1=t=>'"'+t.replace(/["\\]/g,"")+'"';
+const first=v=>Array.isArray(v)?String(v[0]||""):String(v||"");const cut=(s,n)=>{s=s.replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n)+"…":s};
+$("fq").oninput=()=>{clearTimeout(sT);const t=$("fq").value.trim();if(t.length<3)return;sT=setTimeout(async()=>{try{const r=await fetch(FDA+"?search="+encodeURIComponent("openfda.brand_name:"+t+"*+openfda.generic_name:"+t+"*")+"&limit=8");if(!r.ok)return;const j=await r.json();const names=[...new Set(j.results.flatMap(x=>[first(x.openfda&&x.openfda.brand_name),first(x.openfda&&x.openfda.generic_name)]).filter(Boolean))];$("fsug").innerHTML=names.map(n=>'<option value="'+esc(n)+'">').join("")}catch(e){}},350)};
+async function finderSearch(){const t=$("fq").value.trim();if(!t){return}const out=$("fres");out.innerHTML='<p class="note">Searching…</p>';
+ if(!navigator.onLine){out.innerHTML='<div class="empty">You are offline. Medicine search needs internet.</div>';return}
+ try{const s=["brand_name","generic_name","substance_name","pharm_class_epc"].map(f=>"openfda."+f+":"+q1(t)).join("+");const r=await fetch(FDA+"?search="+encodeURIComponent(s)+"&limit=5");
+  if(r.status===404){out.innerHTML='<div class="empty">No match found in the FDA label database. This source covers mostly US-marketed medicines, so some Indian brands will not appear. Check the pack or ask your pharmacist. Nothing was guessed.</div>';return}
+  if(!r.ok)throw 0;const j=await r.json();lastRes=j.results;
+  out.innerHTML=j.results.map((x,i)=>{const o=x.openfda||{},f=(k,n)=>cut(first(x[k]),n)||"Not available in this source.";return'<div class="manual" style="margin-bottom:12px"><h3 style="margin-top:0">'+esc(first(o.brand_name)||first(o.generic_name)||"Unnamed")+'</h3><p><b>Generic / ingredient:</b> '+esc(first(o.generic_name)||"n/a")+' · '+esc(first(o.substance_name)||"")+'</p><p><b>Used for:</b> '+esc(f("indications_and_usage",400))+'</p><p><b>How it works:</b> '+esc(f("mechanism_of_action",300))+'</p><p><b>Forms / strengths:</b> '+esc(f("dosage_forms_and_strengths",250)==="Not available in this source."?(first(o.route)||"Not available in this source."):f("dosage_forms_and_strengths",250))+'</p><p><b>Side effects:</b> '+esc(f("adverse_reactions",300))+'</p><p><b>Warnings:</b> '+esc(f("warnings",400))+'</p><p><b>Storage:</b> '+esc(f("storage_and_handling",200))+'</p><p><b>Manufacturer:</b> '+esc(first(o.manufacturer_name)||"n/a")+'</p><p class="note">Source: US FDA drug label via openFDA (verified). For information only. Not advice to take or change any medicine.</p><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-conf="'+i+'" style="width:22px;height:22px"> I confirm this is the medicine I use</label><button class="small-btn" data-sv="'+i+'" style="margin-top:8px">Save to my medicines</button></div>'}).join("")}
+ catch(e){out.innerHTML='<div class="empty">Could not reach the medicine database. Check your connection and try again.</div>'}}
+$("fgo").onclick=finderSearch;$("fq").addEventListener("keydown",e=>{if(e.key==="Enter")finderSearch()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(!b)return;const i=+b.dataset.sv,c=document.querySelector('[data-conf="'+i+'"]');if(!c.checked){toast("Please tick the confirmation first.");return}
+ const o=lastRes[i].openfda||{};go("add");$("fName").value=first(o.brand_name)||first(o.generic_name);toast("Now add the dose and reminder times from your prescription, then save.")});
+$("scanFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;const o=$("scanOut");$("scanImg").src=URL.createObjectURL(f);$("scanImg").hidden=false;o.textContent="Reading the image on your device…";let msg="";
+ try{if("BarcodeDetector"in window){const bd=new BarcodeDetector();const c=await bd.detect(await createImageBitmap(f));if(c.length)msg="Barcode: "+c[0].rawValue+". "}}catch(x){}
+ try{if(!navigator.onLine)throw 0;if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  const r=await Tesseract.recognize(f,"eng");const words=(r.data.text.match(/[A-Za-z][A-Za-z\-]{3,}/g)||[]);const best=[...new Set(words)].slice(0,6);
+  o.textContent=msg+(best.length?"Possible words found: "+best.join(", ")+". These may be wrong. Pick or type the name below and search.":"No readable text found. Try a clearer, well-lit photo.");if(best.length)$("fq").value=best[0]}
+ catch(x){o.textContent=msg+"Text reading (OCR) needs internet the first time. Type the name from the pack instead."}
+ $("fq").focus()};
+/* AI */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)$("aiMic").hidden=true;
+$("aiMic").onclick=()=>{const r=new SR();r.lang=LC[prefs.lang||"en"];r.onresult=e=>{$("aiIn").value=e.results[0][0].transcript;$("aiSend").click()};r.onerror=()=>toast("Could not hear you.");r.start()};
+$("aiFab").onclick=openAI;$("aiClose").onclick=closeAI;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&aiOpen)closeAI()});
+$("aiUrl").value=prefs.aiUrl||"";$("aiUrl").onchange=()=>{prefs.aiUrl=$("aiUrl").value.trim();save()};
+$("aiClr").onclick=()=>{chat=[];saveX();render()};
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("aiIn").value=b.dataset.q;$("aiSend").click()});
+$("aiSend").onclick=async()=>{const m=$("aiIn").value.trim();if(!m)return;$("aiIn").value="";chat.push({r:"me",t:m});
+ if(!prefs.aiUrl){chat.push({r:"bot",t:"The AI helper is not connected yet. Start the DoseMitra backend (see README) and paste its address above."});saveX();render();return}
+ render();try{const ctx=$("aiShare").checked?meds.filter(x=>!x.archived).map(x=>x.name+" "+x.dose+" at "+x.times.join("/")):[];
+  const r=await fetch(prefs.aiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:m,lang:prefs.lang||"en",history:chat.slice(-7,-1),meds:ctx})});if(!r.ok)throw 0;const j=await r.json();chat.push({r:"bot",t:j.reply});if(prefs.voice)speak(j.reply)}
+ catch(e){chat.push({r:"bot",t:"Could not reach the AI backend. Check that it is running and the address is right."})}saveX();render()};
+
+/* ===== Native Android bridge, caregiver, encrypted backup ===== */
+T.te.care="సంరక్షకుడు";T.hi.care="देखभालकर्ता";
+const WEB=!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())&&/^https?:/.test(location.protocol)&&"serviceWorker"in navigator;
+const NP=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?Capacitor.Plugins:null;
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2147483000+1};
+const findDose=k=>{const d=new Date(k.split("|")[0]+"T00:00");return dosesFor(d).find(x=>x.key===k)};
+function reconcile(){const now=Date.now();let ch=false;for(let i=0;i<3;i++){const d=new Date();d.setDate(d.getDate()-i);dosesFor(d).forEach(x=>{if(x.med.id==="test"||log[x.key])return;if(/^m\d+$/.test(x.med.id)&&x.due<+x.med.id.slice(1))return;
+ if(now-x.due>MISS_MIN*6e4){log[x.key]={status:"missed",at:now,name:x.med.name,dose:x.med.dose,time:x.time};ch=true;cgQueue("missed",x.key,x.med.name+" at "+fmt12(x.time))}})}if(ch){save();render()}}
+let schT=null;function schedSoon(){if(!NP||!NP.LocalNotifications){if(WEB&&prefs.push){clearTimeout(schT);schT=setTimeout(pushSync,1000)}return}clearTimeout(schT);schT=setTimeout(nativeSchedule,800)}
+async function nativeSchedule(){const LN=NP.LocalNotifications;try{const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
+ const list=[],now=Date.now();for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);dosesFor(d).forEach(x=>{if(x.med.id==="test"||x.due<=now||log[x.key])return;
+ list.push({id:hash(x.key),title:"💊 "+x.med.name+" · "+fmt12(x.time),body:Vt("remind")+" "+x.med.dose+(x.med.food?" · "+x.med.food:""),schedule:{at:new Date(x.due),allowWhileIdle:true},channelId:"dose",actionTypeId:"DOSE",extra:{key:x.key}})})}
+ if(list.length)await LN.schedule({notifications:list})}catch(e){console.error("schedule",e)}}
+async function natStatus(){if(!NP)return;try{const LN=NP.LocalNotifications,a=await LN.checkPermissions();let ex="";try{ex=(await LN.checkExactNotificationSetting()).exact_alarm}catch(e){}$("natStat").textContent="Notifications: "+a.display+(ex?" · Exact alarms: "+ex:"")}catch(e){}}
+async function nativeInit(){if(!NP||!NP.LocalNotifications)return;const LN=NP.LocalNotifications;$("natBox").hidden=false;armed=true;$("armBanner").hidden=true;
+ try{let a=await LN.checkPermissions();if(a.display!=="granted")await LN.requestPermissions();
+  await LN.createChannel({id:"dose",name:"Medicine reminders",description:"Dose alarms",importance:5,visibility:1,vibration:true,lights:true});
+  await LN.registerActionTypes({types:[{id:"DOSE",actions:[{id:"taken",title:"✓ Taken"},{id:"snooze",title:"Snooze 5 min"}]}]});
+  LN.addListener("localNotificationActionPerformed",e=>{const k=(e.notification.extra||{}).key,d=k&&findDose(k);if(!d)return;
+   if(e.actionId==="taken"){log[d.key]={status:"taken",at:Date.now(),name:d.med.name,dose:d.med.dose,time:d.time};delete snooze[d.key];save();render()}
+   else if(e.actionId==="snooze"){snooze[d.key]=Date.now()+SNZ*6e4;save();LN.schedule({notifications:[{id:hash(d.key+Date.now()),title:"💊 "+d.med.name,body:Vt("snooze"),schedule:{at:new Date(snooze[d.key]),allowWhileIdle:true},channelId:"dose",actionTypeId:"DOSE",extra:{key:d.key}}]})}
+   else checkDue()});
+  if(NP.App)NP.App.addListener("resume",()=>{reconcile();nativeSchedule();natStatus();checkDue()});
+ }catch(e){console.error("nativeInit",e)}
+ reconcile();nativeSchedule();natStatus()}
+$("natPerm").onclick=async()=>{try{await NP.LocalNotifications.requestPermissions()}catch(e){}natStatus()};
+$("natExact").onclick=async()=>{try{await NP.LocalNotifications.changeExactNotificationSetting()}catch(e){toast("Open Android Settings → Apps → DoseMitra → Alarms & reminders.")}};
+if(NP&&NP.SpeechRecognition){$("aiMic").hidden=false;$("aiMic").onclick=async()=>{try{await NP.SpeechRecognition.requestPermissions();const r=await NP.SpeechRecognition.start({language:LC[prefs.lang||"en"],maxResults:1,popup:true,partialResults:false});if(r&&r.matches&&r.matches[0]){$("aiIn").value=r.matches[0];$("aiSend").click()}}catch(e){toast("Could not hear you.")}}}
+/* caregiver */
+let care=store.get("care",{}),cq=store.get("cq",[]),cdone=store.get("cdone",{});
+const saveC=()=>{store.set("care",care);store.set("cq",cq);store.set("cdone",cdone)};
+function cgQueue(type,key,what){if(!care.consent||!care[type]||!care.phone)return;const k=type+"|"+key;if(cdone[k])return;cdone[k]=1;
+ const who=care.names?what:"a medicine";const t={missed:"DoseMitra: a dose was missed ("+who+").",low:"DoseMitra: stock is running low ("+who+").",expiry:"DoseMitra: a medicine is near or past expiry ("+who+")."}[type];cq.push({k,t});saveC()}
+function cgHtml(){return cq.length?'<h3>Caregiver messages</h3>'+cq.map(c=>'<div class="oalert" style="margin-top:8px"><p>'+esc(c.t)+'</p><a class="small-btn" data-cs="'+esc(c.k)+'" href="sms:'+esc((care.phone||"").replace(/[^+\d]/g,""))+'?body='+encodeURIComponent(c.t)+'">Send SMS to '+esc(care.name||"caregiver")+'</a><button class="small-btn" data-cx="'+esc(c.k)+'">Dismiss</button></div>').join(""):""}
+function drawCare(){$("cgName").value=care.name||"";$("cgPhone").value=care.phone||"";["consent","missed","low","expiry","names"].forEach(k=>$("cg_"+k).checked=!!care[k])}
+$("cgSave").onclick=()=>{const ph=$("cgPhone").value.trim();if(ph&&!$("cg_consent").checked){$("cgErr").textContent="Tick the consent box to share anything with your caregiver.";return}$("cgErr").textContent="";
+ care={name:$("cgName").value.trim(),phone:ph,consent:$("cg_consent").checked};["missed","low","expiry","names"].forEach(k=>care[k]=$("cg_"+k).checked);saveC();render();toast("Caregiver settings saved.")};
+$("cgRevoke").onclick=()=>{care={};cq=[];cdone={};saveC();drawCare();render();toast("Sharing stopped and caregiver details removed.")};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-cs],[data-cx]");if(!a)return;const k=a.dataset.cs||a.dataset.cx;setTimeout(()=>{cq=cq.filter(c=>c.k!==k);saveC();render()},a.dataset.cs?400:0)});
+/* encrypted backup (AES-GCM, key from passphrase via PBKDF2) */
+const snap=()=>({app:"DoseMitra",v:3,meds,log,docs,emer,refills,care});
+const b64=u=>{let s="";u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dkey2(pw,salt){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+$("bkBtn").onclick=async()=>{let out=snap();const pw=$("bkPw").value;
+ if(pw){if(pw.length<6){toast("Use a passphrase of at least 6 characters.");return}if(!(window.crypto&&crypto.subtle)){toast("Encryption is not available in this browser.");return}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await dkey2(pw,salt),new TextEncoder().encode(JSON.stringify(out)));out={app:"DoseMitra",enc:1,salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(ct))}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));a.download="dosemitra-backup"+(pw?"-encrypted":"")+".json";a.click();toast(pw?"Encrypted backup downloaded. Keep your passphrase safe; it cannot be recovered.":"Backup downloaded (not encrypted).")};
+$("rsFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{let d=JSON.parse(await f.text());
+ if(d&&d.enc){const pw=$("bkPw").value;if(!pw){toast("This backup is encrypted. Type its passphrase above first, then choose the file again.");return}
+  try{d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(d.iv)},await dkey2(pw,ub(d.salt)),ub(d.data))))}catch(x){toast("Wrong passphrase or damaged file.");return}}
+ if(!d||!Array.isArray(d.meds)||!d.meds.every(okMed)){toast("That file is not a DoseMitra or DoseKeeper backup.");return}
+ meds=d.meds;log=d.log&&typeof d.log==="object"?d.log:{};docs=Array.isArray(d.docs)?d.docs:[];emer=Array.isArray(d.emer)?d.emer:[];refills=Array.isArray(d.refills)?d.refills:[];care=d.care&&typeof d.care==="object"?d.care:{};save();saveC();render();toast("Backup restored.")}catch(x){toast("Could not read that file.")}};
+nativeInit();
+
+/* ===== Web: installable app + Web Push reminders ===== */
+const u8=b=>{const r=(b+"=".repeat((4-b.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"),w=atob(r);return Uint8Array.from(w,c=>c.charCodeAt(0))};
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+let webMsg="";function webStatus(){if(!WEB)return;$("webStat").textContent=webMsg||(prefs.push?"On. Reminders can arrive even when this page is closed.":"Off. Alarms only ring while this page is open.")}
+async function pushSync(){if(!WEB||!prefs.push)return;try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+ const k=(await(await fetch("api/vapid")).json()).key;if(sub&&prefs.vk&&prefs.vk!==k){await sub.unsubscribe();sub=null}
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k)});if(prefs.vk!==k){prefs.vk=k;save()}
+ const now=Date.now(),sc=[],nm=prefs.pnames!==false;for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);dosesFor(d).forEach(x=>{if(x.med.id==="test"||x.due<=now||log[x.key])return;
+  sc.push({key:x.key,due:x.due,title:"💊 "+(nm?x.med.name+" · ":"DoseMitra · ")+fmt12(x.time),body:Vt("remind")+(nm?" "+x.med.dose:"")})})}
+ const r=await fetch("api/sync",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subscription:sub.toJSON(),schedule:sc,lang:prefs.lang||"en"})});if(!r.ok)throw 0;
+ webMsg="On. "+sc.length+" upcoming reminders registered with the server.";webStatus()}catch(e){webMsg="Could not reach the reminder server. Reminders will not arrive while the page is closed.";webStatus()}}
+async function pushPull(){if(!WEB||!prefs.push)return;try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub)return;
+ const j=await(await fetch("api/pending",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})})).json();let ch=false;
+ (j.items||[]).forEach(a=>{const d=findDose(a.key);if(!d)return;if(a.action==="taken"&&!log[d.key]){log[d.key]={status:"taken",at:a.at,name:d.med.name,dose:d.med.dose,time:d.time};delete snooze[d.key];ch=true}else if(a.action==="snooze"){snooze[d.key]=a.at+SNZ*6e4;ch=true}});if(ch){save();render()}}catch(e){}}
+if(WEB){$("webBox").hidden=false;$("pushNames").checked=prefs.pnames!==false;$("pushNames").onchange=()=>{prefs.pnames=$("pushNames").checked;save();pushSync()};
+ navigator.serviceWorker.register("sw.js").then(()=>{webStatus();pushPull();pushSync()}).catch(()=>{webMsg="Offline install is unavailable here.";webStatus()});
+ $("webOn").onclick=async()=>{if(isIOS&&!standalone){toast("On iPhone: tap Share → Add to Home Screen, open DoseMitra from there, then turn this on.");return}
+  if(!("PushManager"in window)){toast("This browser does not support web push.");return}
+  const p=await Notification.requestPermission();if(p!=="granted"){webMsg="Notifications are blocked. Allow them in the browser's site settings.";webStatus();return}
+  prefs.push=true;save();armed=true;$("armBanner").hidden=true;await pushSync()};
+ $("webOff").onclick=async()=>{try{const sub=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(sub){await fetch("api/unsubscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe()}}catch(e){}prefs.push=false;save();webMsg="";webStatus();toast("Background reminders turned off.")};
+ let dip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;$("installBtn").hidden=false});$("installBtn").onclick=async()=>{if(dip){dip.prompt();dip=null;$("installBtn").hidden=true}};
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){pushPull();reconcile();pushSync()}});
+ if(!prefs.aiUrl){prefs.aiUrl=new URL("api/chat",location.href).href;$("aiUrl").value=prefs.aiUrl}
+ webStatus()}
+
+$("sVoice").onclick=()=>$("tVoice").click();$("sLarge").onclick=()=>$("tText").click();$("sHc").onclick=()=>{prefs.hc=!prefs.hc;save();applyPrefs()};$("testBtn2").onclick=()=>$("testBtn").click();setTimeout(()=>{$("splash").classList.add("off");setTimeout(()=>$("splash").remove(),600)},1300);
+applyPrefs();drawSw();drawLists();setMode();go("home");tick();render();
+let lastMin=-1;setInterval(()=>{tick();checkDue();const m=new Date().getMinutes();if(m!==lastMin){lastMin=m;render()}},1000);
+})();
+</script></body></html>
